@@ -1,0 +1,276 @@
+/* ===============================
+   PAGE WRAPPER
+================================= */
+
+.payment-page {
+    max-width: 1100px;
+    padding: 20px;
+}
+
+/* ===============================
+   PAGE TITLE
+================================= */
+
+.page-title {
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #222;
+}
+
+/* ===============================
+   SUCCESS ALERT
+================================= */
+
+.alert-success {
+    background: #e6ffed;
+    border: 1px solid #9be3b0;
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-weight: 500;
+    color: #1e7e34;
+}
+
+/* ===============================
+   PAYMENT CARD
+================================= */
+
+.payment-card {
+    background: #ffffff;
+    padding: 10px 20px 20px 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    max-width: 500px;
+    width: 100%;
+}
+
+/* ===============================
+   CARD TITLE
+================================= */
+
+.card-title {
+    margin-bottom: 20px;
+    color: #222;
+}
+
+/* ===============================
+   FORM GROUP
+================================= */
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+/* ===============================
+   LABELS
+================================= */
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+/* ===============================
+   INPUTS
+================================= */
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    background: #fff;
+    transition: 0.2s;
+}
+
+/* ===============================
+   INPUT FOCUS
+================================= */
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #4c6ef5;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(76, 110, 245, 0.1);
+}
+
+/* ===============================
+   PRIMARY BUTTON
+================================= */
+
+.btn-primary {
+    margin-top: 10px;
+    background: #4c6ef5;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-primary:hover {
+    background: #364fc7;
+}
+
+/* ===============================
+   SECTION DIVIDER
+================================= */
+
+.section-divider {
+    margin: 20px 0;
+    border: none;
+    border-top: 1px solid #eee;
+}
+
+/* ===============================
+   EXISTING QR SECTION
+================================= */
+
+.existing-qr {
+    margin-top: 20px;
+}
+
+.section-title {
+    margin-bottom: 20px;
+    color: #222;
+}
+
+/* ===============================
+   QR GRID
+================================= */
+
+.qr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* ===============================
+   QR CARD
+================================= */
+
+.qr-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: 0.2s;
+}
+
+.qr-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* ===============================
+   QR HEADER
+================================= */
+
+.qr-header {
+    margin-bottom: 10px;
+    font-size: 16px;
+    color: #333;
+}
+
+/* ===============================
+   QR IMAGE
+================================= */
+
+.qr-image img {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+/* ===============================
+   UPI NAME
+================================= */
+
+.upi-name {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+}
+
+/* ===============================
+   NO DATA TEXT
+================================= */
+
+.no-data {
+    font-size: 14px;
+    color: #777;
+}
+
+
+@media (max-width:1024px) {
+
+    .payment-card {
+        max-width: 520px;
+        padding: 8px;
+    }
+
+}
+
+/* ===============================
+   TABLET
+================================= */
+
+@media (max-width:768px) {
+
+    .page-title {
+        font-size: 22px;
+    }
+
+    .section-title {
+        font-size: 18px;
+    }
+
+    .payment-card {
+        padding: 8px;
+        max-width: 100%;
+    }
+
+    .qr-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 16px;
+    }
+
+}
+
+/* ===============================
+   MOBILE
+================================= */
+
+@media (max-width:480px) {
+
+    .payment-page {
+        padding: 15px 2px;
+    }
+
+    .payment-card {
+        padding: 15px
+    }
+
+    .btn-primary {
+        width: 100%;
+    }
+
+    .qr-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .qr-image img {
+        width: 120px;
+        height: 120px;
+    }
+
+}

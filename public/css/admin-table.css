@@ -1,0 +1,409 @@
+/* ===============================
+   PAGE WRAPPER
+================================= */
+
+.admin-dashboard {
+    padding: 20px;
+    background: #f8fafc;
+    min-height: 100vh;
+}
+
+.dashboard-title {
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #1e293b;
+}
+
+/* ===============================
+   CARD STYLING
+================================= */
+
+.card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 5px 10px 10px 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.add-table-card {
+    margin-bottom: 30px;
+}
+
+.card h4 {
+    margin: 10px 0 10px 10px;
+}
+
+/* ===============================
+   FORM GRID
+================================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    align-items: center;
+}
+
+.form-grid select,
+.form-grid input {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    background: #f8fafc;
+    transition: 0.2s ease;
+}
+
+.form-grid select:focus,
+.form-grid input:focus {
+    outline: none;
+    border-color: #5B2B2B;
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(91, 43, 43, 0.1);
+}
+
+/* ===============================
+   FRANCHISE FILTER
+================================= */
+
+.franchise-filter {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.franchise-btn {
+    padding: 9px 18px;
+    border-radius: 8px;
+    border: none;
+    background: #e2e8f0;
+    color: #1e293b;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s;
+}
+
+
+
+.franchise-btn:hover,
+.franchise-btn.active {
+    background: #5B2B2B;
+    color: white;
+}
+
+/* ===============================
+   STATS GRID
+================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stats-grid .card p {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 8px;
+}
+
+.stats-grid .card h4 {
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+/* ===============================
+   TABLE SECTION
+================================= */
+
+.card-container {
+    margin-top: 20px;
+}
+
+.reservation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.filter-form {
+    display: flex;
+    gap: 12px;
+}
+
+.filter-form select,
+.filter-form input {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+}
+
+/* ===============================
+   BULK ACTIONS
+================================= */
+
+.reservation-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.reservation-actions select {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+}
+
+.btn-dark {
+    background: #1e293b;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-dark:hover {
+    background: #0f172a;
+}
+
+/* ===============================
+   TABLE DESIGN
+================================= */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.reservation-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.reservation-table th,
+.reservation-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.reservation-table th {
+    background: #5B2B2B;
+    color: white;
+    font-weight: 600;
+}
+
+.reservation-table tr:hover {
+    background: #f1f5f9;
+}
+
+.reservation-table tbody tr.selected-row {
+    background: #d1f6f7;
+}
+
+.reservation-table tbody tr.selected-row:hover {
+    background: #c3eef0;
+}
+
+/* ===============================
+   STATUS BADGES
+================================= */
+
+.status-badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-available {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-not-available {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* ===============================
+   BUTTONS
+================================= */
+
+.btn-success {
+    background: #15803d;
+    color: white;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-dangers {
+    background: #1e293b;
+    color: white;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    margin: 2px;
+}
+
+.btn-dangers:hover {
+    background: #1e293b;
+}
+
+.btn-danger {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-danger:hover {
+    background: #b91c1c;
+}
+
+
+
+/* ===============================
+   PAGINATION
+================================= */
+
+.pagination-wrapper {
+    margin-top: 15px;
+}
+
+/* ===============================
+   MOBILE FRANCHISE DROPDOWN
+================================= */
+
+.franchise-dropdown-mobile {
+    display: none;
+    margin-bottom: 15px;
+}
+
+.franchise-dropdown-mobile select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 14px;
+}
+
+/* ===============================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+
+    .reservation-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .filter-form {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .franchise-filter {
+        display: none;
+    }
+
+    .franchise-dropdown-mobile {
+        display: block;
+    }
+}
+
+/* ===============================
+   EXTRA SMALL DEVICES
+   (phones 320px and below)
+================================= */
+
+@media (max-width: 420px) {
+
+    .admin-dashboard {
+        padding: 15px;
+    }
+
+    .dashboard-title {
+        font-size: 20px;
+        margin-bottom: 18px;
+    }
+
+    .card {
+        padding: 10px;
+        border-radius: 10px;
+    }
+
+    .card h4 {
+        font-size: 18px;
+    }
+
+    /* form fields full width */
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .form-grid input,
+    .form-grid select {
+        width: 100%;
+        font-size: 13px;
+        padding: 9px;
+    }
+
+    /* buttons full width */
+    .btn-success,
+    .btn-danger,
+    .btn-dark {
+        width: 100%;
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    /* stats cards */
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .stats-grid .card p {
+        font-size: 18px;
+    }
+
+    /* table scroll */
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    .reservation-table th,
+    .reservation-table td {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .content-area {
+        padding: 0px;
+    }
+
+}

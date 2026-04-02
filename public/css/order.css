@@ -1,0 +1,623 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+
+    margin: 0;
+    background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+        url('/images/order-bg.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    /*new changes added*/
+}
+
+.top-controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+#searchInput,
+#franchiseFilter {
+    padding: 8px 12px;
+    border-radius: 20px;
+    border: none;
+    font-size: 13px;
+    width: 100%;
+    /*new changes added*/
+}
+
+#searchInput {
+    flex: 1;
+}
+
+/* ================= TOAST ================= */
+#toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #333;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.3s ease;
+    z-index: 999;
+}
+
+#toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#cart {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.empty-cart {
+    text-align: center;
+    opacity: 0.7;
+    margin: 10px 0;
+}
+
+
+/* ================= APP LAYOUT ================= */
+.app {
+    display: flex;
+    flex: 1;
+    gap: 40px;
+    /**/
+    max-width: 1400px;
+    width: 100%;
+    flex-wrap: wrap;
+    /**/
+    margin: auto;
+    padding: 80px 30px 30px;
+    align-items: flex-start;
+    /*min-height: 100vh;
+    /*height: calc(100vh - 60px);*/
+}
+
+.app form {
+    flex: 1;
+    background: #4b2c2c;
+    border-radius: 25px;
+    padding: 25px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+
+@media (min-width: 901px) {
+
+    html,
+    body {
+        height: 100%;
+        overflow-x: hidden;
+    }
+
+    .app {
+        height: 100vh;
+        /*align-items: stretch;*/
+    }
+
+    .app form {
+        max-height: calc(100vh - 120px);
+        overflow-y: auto;
+    }
+
+    .menu-panel {
+        max-height: calc(100vh - 120px);
+        overflow-y: auto;
+        top: 30px;
+        height: fit-content;
+    }
+
+}
+
+.input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 15px;
+    border: none;
+    margin-bottom: 12px;
+}
+
+/* ================= CART ================= */
+.cart-item {
+    background: #e7c743;
+    border-radius: 18px;
+    padding: 10px;
+    margin-bottom: 14px;
+    color: #333;
+}
+
+.cart-item img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.cart-item h4 {
+    text-align: center;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.qty {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.qty button {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: none;
+    background: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.remove {
+    width: 100%;
+    border: none;
+    padding: 6px;
+    border-radius: 10px;
+    background: #f0f0f0;
+    cursor: pointer;
+}
+
+.total {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.confirm {
+    width: 100%;
+    padding: 14px;
+    border-radius: 30px;
+    border: none;
+    background: #6d6b2d;
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.confirm:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ================= RIGHT PANEL ================= */
+.menu-panel {
+    flex: 1;
+    background: #0f4b38;
+    border-radius: 25px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+
+}
+
+.menu-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.menu-panel::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+
+.menu-panel h2 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+/* ================= MENU GRID ================= */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    /*changes added*/
+    gap: 18px;
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.menu-item {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #000;
+}
+
+.menu-item img {
+    width: 100%;
+    height: clamp(140px, 18vw, 170px);
+    /*changes added*/
+    object-fit: cover;
+    display: block;
+}
+
+.menu-item::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 100px;
+
+    background: linear-gradient(to top,
+            rgba(0, 0, 0, 0.8),
+            rgba(0, 0, 0, 0));
+
+    z-index: 1;
+}
+
+/* ================= ADD BUTTON ================= */
+.add-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: #6d6b2d;
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 5px;
+    font-size: 13px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+
+.price-tag,
+.dish-name {
+    position: relative;
+    z-index: 6;
+
+}
+
+.add-btn:hover {
+    background: #5c5a26;
+}
+
+.order-heading {
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+
+/* ===== SUCCESS MODAL ===== */
+.success-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.success-box {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 15px;
+    position: relative;
+    text-align: center;
+    animation: pop 0.3s ease;
+}
+
+.success-box h3 {
+    margin: 0;
+    color: #4b2c2c;
+}
+
+.close-btn {
+    color: #4b2c2c;
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    font-size: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+@keyframes pop {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+
+    html,
+    body {
+        height: auto !important;
+        overflow: auto !important;
+    }
+
+    .app {
+        flex-direction: column;
+        height: auto;
+
+    }
+
+    .app form,
+    .menu-panel {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+        max-height: calc(100vh - 120px);
+    }
+
+    .menu-panel {
+        order: 1;
+        overflow-y: auto;
+
+    }
+
+    .app form {
+        order: 2;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /*changes added*/
+    #cart {
+        max-height: 220px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .app {
+        padding: 80px 10px 20px;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* new changes added*/
+    .order-heading {
+        font-size: 20px;
+    }
+
+    .confirm
+
+    /*.order-now*/
+        {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .input {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    /**/
+}
+
+.price-tag {
+    position: absolute;
+    top: 140px;
+    left: 4px;
+    color: #fff;
+    padding: 4px 8px;
+    font-size: 13px;
+    z-index: 2;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    width: 100%;
+    /*new changes added*/
+}
+
+.filter {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.filter.active {
+    background: #6d6b2d;
+}
+
+.dish-name {
+    position: absolute;
+    bottom: 45px;
+    left: 10px;
+    right: 10px;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+    z-index: 2;
+}
+
+.highlight {
+    background: #ffd54f;
+    color: #000;
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+/* ================= INGREDIENTS OVERLAY (NEW) ================= */
+
+/* Ensure menu item can host overlay */
+.menu-item {
+    position: relative;
+}
+
+/* Ingredients overlay */
+.ingredients {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.85) 25%,
+            rgba(0, 0, 0, 0.7) 50%,
+            rgba(0, 0, 0, 0.283) 75%,
+            rgba(0, 0, 0, 0.15) 100%);
+
+    color: white;
+    padding: 15px;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+
+    z-index: 5;
+}
+
+/* Show ingredients on hover */
+.menu-item:hover .ingredients {
+    opacity: 1;
+}
+
+/* Ingredients text */
+.ingredients h4 {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.ingredients ul {
+    padding-left: 18px;
+    font-size: 13px;
+}
+
+.ingredients li {
+    margin-bottom: 4px;
+}
+
+/* Keep front elements visible above image */
+
+/* FRANCHISE SCREEN */
+.franchise-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0;
+    text-align: center;
+}
+
+.franchise-screen h2 {
+    margin-bottom: 30px;
+    font-size: 26px;
+}
+
+.franchise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    /*new changes added*/
+    gap: 20px;
+    width: 100%;
+    max-width: 600px;
+}
+
+.franchise-card {
+    background: #fff;
+    color: #6d6b2d;
+    font-weight: bold;
+    padding: 25px;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: 0.3s ease;
+}
+
+.franchise-card:hover {
+    background: #6d6b2d;
+    color: white;
+    transform: translateY(-5px);
+}
+
+/* MENU HEADER */
+.menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.change-franchise {
+    background: #6d6b2d;
+    border: 1px solid #6d6b2d;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+}
+
+.change-franchise:hover {
+    background: white;
+    color: #6d6b2d;
+}
+
+/* new chnages added*/
+
+@media (max-width: 600px) {
+
+    .menu-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .app {
+        padding-top: 80px;
+        gap: 20px;
+    }
+
+    .menu-panel {
+        padding: 20px;
+    }
+
+    .menu-panel h2 {
+        font-size: 20px;
+    }
+
+}
